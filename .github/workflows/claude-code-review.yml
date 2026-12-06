@@ -1,0 +1,47 @@
+name: Claude Code Review
+
+# AI review on every non-draft PR, graded against docs/review-rubric.md.
+# Needs repo secret CLAUDE_CODE_OAUTH_TOKEN (run `/install-github-app`
+# inside Claude Code, or `claude setup-token` and add the secret by hand).
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            You are a senior Java/Spring reviewer mentoring a QA engineer who is
+            learning backend development with Claude Code.
+
+            1. Read CLAUDE.md and docs/review-rubric.md.
+            2. Read the PR description and the diff (`gh pr diff`).
+            3. Review for correctness, Spring idioms, security, test quality,
+               module boundaries and the "How I used Claude" section of the PR.
+            4. Post ONE comment with `gh pr comment` in this format:
+               - Summary (2–3 sentences)
+               - Rubric table: each of the 6 criteria scored 1–5 with one-line reason
+               - Must fix (blocking), Should fix, Nice to have — each with file:line
+               - "Learn this": one Spring/Java concept from this PR worth studying, with a docs link
+               - Two "explain-back" questions about this PR the author should be able to answer
+            Be direct and specific. Do not rewrite the code for the author.
+          claude_args: |
+            --allowedTools "Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Read,Glob,Grep"
