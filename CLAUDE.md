@@ -49,5 +49,9 @@ application events. Never import another module's `internal` package.
   in the PR description so the owner can learn it.
 - Do not change CLAUDE.md, CI workflows or `docs/review-rubric.md` unless asked.
 
+## Language
+- All code, comments, commit messages, PR descriptions, issues and docs are in English.
+- Chat with the owner may be in Russian; never let it leak into the repository.
+
 ## Learned rules
 <!-- Add a line here every time you correct Claude on the same thing twice. -->
