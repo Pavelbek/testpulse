@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: testpulse
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/testpulse}
+    username: ${DB_USER:testpulse}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

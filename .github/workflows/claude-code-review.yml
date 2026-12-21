@@ -10,7 +10,8 @@ on:
 
 jobs:
   review:
-    if: github.event.pull_request.draft == false
+    # Skip drafts and dependabot PRs (no human-written code to mentor on).
+    if: github.event.pull_request.draft == false && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: read
