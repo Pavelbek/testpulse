@@ -55,3 +55,4 @@ application events. Never import another module's `internal` package.
 
 ## Learned rules
 <!-- Add a line here every time you correct Claude on the same thing twice. -->
+- Do not add dependencies or features the owner declined in planning
